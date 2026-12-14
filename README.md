@@ -38,10 +38,13 @@ A 1v1 quiz duel in the style of the Israeli Psychometric Entrance Test, at
 
 ```sh
 npx wrangler dev --port 8795   # local server with a local Durable Object
-node tools/build-banks.mjs     # build the NITE sets from ../_shared/nite-public/ into site/banks/
-npx wrangler deploy            # deploy to Cloudflare
-npm install --prefix tools --package-lock=false && node tools/import-check.mjs   # check the importer on PDFs
+npm install --prefix tools --package-lock=false
+node tools/import-check.mjs    # check the importer on sample PDFs
 ```
+
+For the full question sets, local game checks and deployment, follow [the deployment guide](DEPLOY.md).
+The release coordinator deploys with [kitshn](https://kitshn.yarden-zamir.com) from a local checkout.
+The repository contains no bank archive or automatic deployment workflow.
 
 `tools/import-check.mjs` reads sample PDFs from `/tmp/psy-src/pdf/` and writes crops to
 `tools/crops/` (ignored by git, because the crops are NITE content).

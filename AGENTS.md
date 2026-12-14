@@ -11,7 +11,10 @@ A 1v1 quiz race for two devices. Site: <https://psychometric.yarden-zamir.com>.
   room sends and adds the sounds (Web Audio, no files) and the effects.
 - Style: tick3d neo-brutalism tokens, light and dark mode. The game uses motion and flashes on
   purpose. This is an exception to the "no continuous animation" rule of the style.
-- Deploy: `npx wrangler deploy` in this folder.
+- Only the release coordinator deploys. Follow [the cutover guide](DEPLOY.md). Use a local kitshn
+  deploy with the reviewed, ignored `site/banks/` and an explicit `PSYCHOMETRIC_CARD`.
+  Keep the production script `psychometric` and its SQLite `Room` namespace. Keep the Wrangler
+  config for local checks and recovery. Never publish bank archives or add them to CI.
 
 ## Game contract
 
