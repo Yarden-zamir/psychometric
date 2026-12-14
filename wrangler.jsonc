@@ -1,6 +1,3 @@
-// Local development only: `npx wrangler dev`. kitshn deploys the Worker (kitshn.recipe.ts), so this file names no
-// route. `kitshn try` cannot run this app yet: it starts a cf-app main unbundled, with no assets and no Durable
-// Object binding. Revisit this file when `kitshn try` runs a cf-app with its bindings.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "psychometric",
@@ -8,7 +5,9 @@
   "compatibility_date": "2026-10-01",
   "workers_dev": false,
   "preview_urls": false,
+  "routes": [{ "pattern": "psychometric.yarden-zamir.com", "custom_domain": true }],
   "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": ["/api/*", "/banks/*"] },
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "observability": { "enabled": true }
 }

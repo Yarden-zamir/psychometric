@@ -11,19 +11,10 @@ A 1v1 quiz race for two devices. Site: <https://psychometric.yarden-zamir.com>.
   room sends and adds the sounds (Web Audio, no files) and the effects.
 - Style: tick3d neo-brutalism tokens, light and dark mode. The game uses motion and flashes on
   purpose. This is an exception to the "no continuous animation" rule of the style.
-- Deploy: kitshn (`kitshn.recipe.ts`, a `cfApp` with the Durable Object `Room`). A push to `main` deploys
-  through `.github/workflows/kitshn.yml`; there are no pull request previews. `wrangler.jsonc` is for
-  `npx wrangler dev` only and names no route.
-- The deploy build (`tools/kitshn-build.sh`) needs the NITE sets in `site/banks/`. A local deploy uses the
-  sets of `node tools/build-banks.mjs`. A GitHub Actions run downloads `nite-banks.tar` from the release
-  `nite-banks` and checks it against `SHA256SUMS` there. Without sets, the deploy fails, because the Worker
-  would start with the built-in set only. After a change to the sets, publish them again:
-
-  ```sh
-  node tools/build-banks.mjs
-  tar -C site -cf nite-banks.tar banks && sha256sum nite-banks.tar > SHA256SUMS
-  gh release create nite-banks nite-banks.tar SHA256SUMS --title "NITE sets" --notes "Built NITE public-use sets for the deploy"   # or: gh release upload nite-banks nite-banks.tar SHA256SUMS --clobber
-  ```
+- Only the release coordinator deploys. Follow [the cutover guide](DEPLOY.md). Use a local kitshn
+  deploy with the reviewed, ignored `site/banks/` and an explicit `PSYCHOMETRIC_CARD`.
+  Keep the production script `psychometric` and its SQLite `Room` namespace. Keep the Wrangler
+  config for local checks and recovery. Never publish bank archives or add them to CI.
 
 ## Game contract
 

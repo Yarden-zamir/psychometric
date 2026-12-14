@@ -38,12 +38,13 @@ A 1v1 quiz duel in the style of the Israeli Psychometric Entrance Test, at
 
 ```sh
 npx wrangler dev --port 8795   # local server with a local Durable Object
-node tools/build-banks.mjs     # build the NITE sets from ../_shared/nite-public/ into site/banks/
-kitshn deploy                  # deploy with kitshn from this computer; a push to main deploys too
-npm install --prefix tools --package-lock=false && node tools/import-check.mjs   # check the importer on PDFs
+npm install --prefix tools --package-lock=false
+node tools/import-check.mjs    # check the importer on sample PDFs
 ```
 
-The site deploys with [kitshn](https://kitshn.yarden-zamir.com) as a Worker with one Durable Object per room (`kitshn.recipe.ts`). A deploy from GitHub Actions takes the built NITE sets from the release `nite-banks` ([AGENTS.md](AGENTS.md)).
+For the full question sets, local game checks and deployment, follow [the deployment guide](DEPLOY.md).
+The release coordinator deploys with [kitshn](https://kitshn.yarden-zamir.com) from a local checkout.
+The repository contains no bank archive or automatic deployment workflow.
 
 `tools/import-check.mjs` reads sample PDFs from `/tmp/psy-src/pdf/` and writes crops to
 `tools/crops/` (ignored by git, because the crops are NITE content).
